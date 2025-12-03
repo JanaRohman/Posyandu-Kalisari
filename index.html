@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cegah Stunting - Homepage</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+                <header class="header">
+            <div class="logo-container">
+                <div class="logo-placeholder"><i class="fa-solid fa-child-reaching"></i></div>
+                <div class="logo-text">CegahStunting</div>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="nav" id="nav">
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="penyebab.html">Penyebab</a></li>
+                    <li><a href="dampak.html">Dampak</a></li>
+                    <li><a href="pencegahan.html">Pencegahan</a></li>
+                    <li><a href="kalkulator.html">Kalkulator</a></li>
+                </ul>
+            </nav>
+        </header>
+        <main class="main-content">
+            <h1>Masa Depan Anak Sehat, Indonesia Hebat</h1>
+            <p>Stunting adalah ancaman nyata bagi potensi generasi penerus bangsa. Ini bukan hanya tentang tinggi badan, tetapi tentang perkembangan otak, kecerdasan, dan kesehatan jangka panjang anak. Portal ini hadir untuk memberikan informasi akurat dan alat praktis bagi orang tua dan kader kesehatan untuk bersama-sama mencegah stunting.</p>
+            <p>Mari kenali penyebabnya, pahami dampaknya, dan terapkan langkah pencegahan yang tepat. Gunakan kalkulator gizi kami untuk memantau tumbuh kembang buah hati Anda secara berkala.</p>
+        </main>
+        <footer class="footer"><a style="text-decoration: none; color: #777;" href="https://edu.pubmedia.id/index.php/jpa/article/view/220"><p>&copy; 2025 Portal Informasi Cegah Stunting.</p></a></footer>
+    </div>
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const nav = document.getElementById('nav');
+        const navLinks = nav.querySelectorAll('a');
+
+        // Toggle menu ketika hamburger diklik
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            nav.classList.toggle('mobile-open');
+        });
+
+        // Close menu ketika link diklik
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                nav.classList.remove('mobile-open');
+            });
+        });
+
+        // Close menu ketika klik di luar
+        document.addEventListener('click', (event) => {
+            const isClickInsideHeader = event.target.closest('.header');
+            if (!isClickInsideHeader && nav.classList.contains('mobile-open')) {
+                hamburger.classList.remove('active');
+                nav.classList.remove('mobile-open');
+            }
+        });
+
+        // Update active link berdasarkan halaman saat ini
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            navLinks.forEach(link => {
+                if (link.href.includes(currentPage)) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
